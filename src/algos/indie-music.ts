@@ -5,6 +5,14 @@ import { AppContext } from '../config'
 // max 15 chars
 export const shortname = 'indie-music'
 
+// accounts that never appear in this feed, by DID so handle changes don't matter
+const bannedDids = [
+  'did:plc:y7vteewsgfphs36twd2cibvl', // kb-radio.bsky.social
+  'did:plc:3r3m7nkakmunzjx4vw6f65qm', // kbcountryradio.bsky.social
+  'did:plc:acgbgp5bxoc3g74rni3jxgy3', // tiorr1.bsky.social
+  'did:plc:qskh6nwze4hsygaodrgdxzur', // vortexradio.bsky.social
+]
+
 export const handler = async (ctx: AppContext, params: QueryParams) => {
   let builder = ctx.db
     .selectFrom('indie_post')
@@ -12,6 +20,10 @@ export const handler = async (ctx: AppContext, params: QueryParams) => {
     .orderBy('indexedAt', 'desc')
     .orderBy('cid', 'desc')
     .limit(params.limit)
+
+  for (const did of bannedDids) {
+    builder = builder.where('indie_post.uri', 'not like', `at://${did}/%`)
+  }
 
   if (params.cursor) {
     const [indexedAt, cid] = params.cursor.split('::')

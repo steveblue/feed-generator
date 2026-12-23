@@ -181,8 +181,6 @@ export class FirehoseSubscription extends FirehoseSubscriptionBase {
           'republic',
           'policy',
           'creator',
-          'kbradio',
-          'kbcountryradio',
         ]
 
         function doesNotIncludeAllKeywords() {
