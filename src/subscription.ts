@@ -3,6 +3,7 @@ import {
   isCommit,
 } from './lexicon/types/com/atproto/sync/subscribeRepos'
 import { FirehoseSubscriptionBase, getOpsByType } from './util/subscription'
+import { bannedDids } from './algos/indie-music'
 
 export class FirehoseSubscription extends FirehoseSubscriptionBase {
   async handleEvent(evt: RepoEvent) {
@@ -82,6 +83,8 @@ export class FirehoseSubscription extends FirehoseSubscriptionBase {
     const indiePostsToDelete = ops.posts.deletes.map((del) => del.uri)
     const indiePostsToCreate = ops.posts.creates
       .filter((create) => {
+        if (bannedDids.includes(create.author)) return false
+
         // only indie music related posts
         const keywords = [
           'indie music',

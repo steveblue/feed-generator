@@ -6,7 +6,7 @@ import { AppContext } from '../config'
 export const shortname = 'indie-music'
 
 // accounts that never appear in this feed, by DID so handle changes don't matter
-const bannedDids = [
+export const bannedDids = [
   'did:plc:y7vteewsgfphs36twd2cibvl', // kb-radio.bsky.social
   'did:plc:3r3m7nkakmunzjx4vw6f65qm', // kbcountryradio.bsky.social
   'did:plc:acgbgp5bxoc3g74rni3jxgy3', // tiorr1.bsky.social
